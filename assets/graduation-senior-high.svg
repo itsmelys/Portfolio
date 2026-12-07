@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-labelledby="title desc">
+  <title id="title">Senior high school graduation photo placeholder</title>
+  <desc id="desc">A framed placeholder where Alyssa's senior high school graduation photo can be added.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="480" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#e7eef2"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="120" y1="190" x2="360" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f9d8f"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#0f766e" fill-opacity="0.09"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="600" fill="url(#bg)"/>
+  <rect width="480" height="600" fill="url(#dots)"/>
+  <rect x="26" y="26" width="428" height="548" rx="20" fill="none" stroke="#0f9d8f" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="7 8"/>
+  <g transform="translate(240 225)">
+    <path d="M-72-8 0-48 72-8 0 32Z" fill="url(#cap)"/>
+    <path d="M-44 12v38c0 14 88 14 88 0V12" fill="url(#cap)" fill-opacity="0.88"/>
+    <path d="M72-8v58" stroke="#0f9d8f" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="72" cy="60" r="9" fill="#0f9d8f"/>
+    <circle cx="72" cy="60" r="4" fill="#f8fafc"/>
+  </g>
+  <text x="240" y="366" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="2.5" fill="#0f766e">SENIOR HIGH</text>
+  <text x="240" y="412" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="2" fill="#64748b">YOUR PHOTO</text>
+</svg>
