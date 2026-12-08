@@ -14,7 +14,7 @@ This project is a complete, responsive personal portfolio website built with **H
 
 The website is intentionally built **without CSS or JavaScript frameworks**. This keeps the codebase small and transparent, makes the structure easy to explain during an academic defense, and demonstrates a solid understanding of the fundamentals behind the tools that frameworks automate. The layout is mobile-first and uses CSS Flexbox, CSS Grid, and media queries to adapt to desktop, tablet, and mobile screens.
 
-Beyond appearance, the project implements real front-end behavior: a sticky navigation bar with scroll-aware active links, a mobile hamburger menu, a persistent dark/light theme switcher, an interactive project filter, animated skill bars triggered by scrolling, a scroll-to-top button, and a fully validated contact form. The form is deliberately a front-end demonstration: it validates the visitor's input and displays an honest confirmation message, but it does not claim to send an email.
+Beyond appearance, the project implements real front-end behavior: a sticky navigation bar with scroll-aware active links, a mobile hamburger menu, persistent dark/light theme and landscape/portrait layout switchers, an interactive project filter, scroll-reveal animations, a scroll-to-top button, floating hearts on click/tap, and a fully validated contact form. The form is deliberately a front-end demonstration: it validates the visitor's input and displays an honest confirmation message, but it does not claim to send an email.
 
 The final output is a static website contained in three main files — `index.html`, `style.css`, and `script.js` — supported by a local `assets` folder for images and the downloadable resume. It can be opened directly in a browser or hosted on any static web host.
 
@@ -63,7 +63,8 @@ The content is therefore written in a concise, professional tone and is organize
 - **Smooth scrolling** with a scroll offset so section headings are not hidden beneath the fixed header.
 - An **active navigation link** that updates automatically as the visitor scrolls.
 - A **responsive hamburger menu** on smaller screens, with proper open/close states and keyboard support.
-- A persistent **dark/light theme toggle** that remembers the visitor's choice.
+- Persistent **dark/light theme** and **landscape/portrait layout** toggles that remember the visitor's choices.
+- A click/tap heart effect: `pointerdown` spawns 1–3 small themed hearts at the exact pointer coordinates, which float upward, drift, scale, fade, and remove themselves from the DOM. The hearts use `pointer-events: none` so links, buttons, and forms underneath stay fully usable, and the effect is skipped for reduced-motion visitors.
 
 ### 5.2 Home / Hero Section
 
@@ -72,6 +73,7 @@ The content is therefore written in a concise, professional tone and is organize
 - A short professional tagline and introduction.
 - A circular professional photo framed by a static champagne-and-rose orbit: clockwise comet trails, dotted circular tracks, trailing sparkles, and a soft outer bloom. The portrait itself stays still and sharp while only the exterior lights move.
 - Two floating achievement badges with gentle motion: **ICpEP Regional Convention** (Participant, 2026) and **NSTP Leadership** (Recognition, 2025).
+- A portrait layout mode that keeps the professional photo beside the hero text on wider screens, stacking it only on small devices.
 - Two primary calls to action: **View My Portfolio** and **Contact Me**.
 - Quick statistics matched to the portfolio content: **Projects 03**, **Skills 16**, and **Recognitions 04**, plus social/profile links.
 - An availability status indicator for internships and collaborations.
@@ -87,7 +89,7 @@ The content is therefore written in a concise, professional tone and is organize
 
 ### 5.4 My Skills
 
-**Technical skills** are shown as cards with a colored language badge, a short description, a percentage, and an animated progress bar:
+**Technical skills** are shown as compact cards with a colored language badge and the skill name only:
 
 - HTML, CSS, JavaScript, PHP, MySQL
 - C / C++
@@ -96,9 +98,9 @@ The content is therefore written in a concise, professional tone and is organize
 - AutoCAD
 - Git & GitHub
 
-The progress bars animate from zero to their target width when the section scrolls into view. The animation is skipped for visitors who prefer reduced motion, and the bars remain visible when JavaScript is unavailable.
+The cards are arranged in a responsive grid and reveal on scroll. No percentages, ranges, or progress bars are shown.
 
-**Soft skills** use the same progress-bar format:
+**Soft skills** use the same compact badge-and-name format:
 
 - Communication
 - Teamwork
@@ -116,7 +118,7 @@ A responsive four-card gallery covers the complete academic journey:
 3. Senior High School, HUMSS Strand — 2022–2024
 4. College — BS Computer Engineering, 2024–2028 (expected)
 
-Each card pairs a portrait 4:5 framed photo with the education level, years attended, school name, strand or program, and a short reflection. Elementary uses `assets/pic4.jpg`, Junior High uses `assets/pic3.jpg`, and Senior High uses `assets/pic2.jpg`; the College card keeps `assets/graduation-college.svg` as a placeholder. The current college card is highlighted with a rose frame ring and accented level label. The gallery shows four columns on desktop, two on tablet, and one centered column on mobile.
+Each card pairs a portrait 4:5 framed photo with the education level, years attended, school name, strand or program, honors, and a short reflection. Elementary uses `assets/pic4.jpg`, Junior High uses `assets/pic3.jpg`, and Senior High uses `assets/pic2.jpg`; the College card keeps `assets/graduation-college.svg` as a placeholder. The Junior High card notes graduation **with honors**, while the Senior High card lists **High Honors**, **Best in Research**, **Best in Immersion**, and **Perfect Attendance**. Every photo has a rose-champagne gradient frame that lifts and slightly enlarges on hover, and the current college card is highlighted with a stronger rose ring and accented level label. The gallery shows four columns on desktop, two on tablet, and one centered column on mobile.
 
 ### 5.6 Projects / Works
 
@@ -130,11 +132,13 @@ The project section contains **three projects** — one web project and two hard
 
 The portfolio is presented as a wide featured card, with the two hardware projects beneath it in a two-column grid. Each card includes:
 
-- An editable project image
+- An editable project image with a rose-champagne gradient frame
 - A category label
 - A project title and short description
 - Technology or component badges
 - The student's role and contribution
+
+The portfolio card shows the actual home page as a live preview (`assets/project-home.jpg`), with a slow drift animation and a pulsing "Home page preview" indicator so the card feels alive without being distracting.
 
 A filter bar allows visitors to view **All**, **Web Development**, or **Hardware / CpE** projects. The number of visible results is announced to assistive technologies.
 
@@ -147,12 +151,13 @@ Four achievement cards pair a certificate image with the milestone it represents
 - **2024** — FitFest 2024 Certificate of Participation, SKSU Isulan Campus (`pic6.jpg`)
 - **2025** — NSTP Leadership Recognition, Academic Year 2024–2025 (`pic7.jpg`)
 
-Each card includes a certificate image, the year shown on the certificate, a category tag (Competition, Recognition, Certificate of Participation, or Leadership / Organizational), the title, issuing organization, and a short description. Certificates are displayed uncropped inside a 4:3 frame.
+Each card includes a certificate image, the year shown on the certificate, a category tag (Competition, Recognition, Certificate of Participation, or Leadership / Organizational), the title, issuing organization, and a short description. Certificates are displayed uncropped inside a 4:3 frame, and hovering a card lifts and slightly enlarges the certificate frame.
 
 ### 5.8 Resume / CV
 
-- A clean, on-page resume preview containing a profile, education table, technical skills, experience, selected achievements, and a references placeholder.
-- A **Download Resume (PDF)** button linked to `assets/resume.pdf`, which contains the current two-page resume.
+- A clean embedded viewer that displays the actual `assets/resume.pdf` in portrait, with **Open in new tab** and a fallback download link.
+- A **Download Resume (PDF)** button and a note confirming the file is A4 and two pages.
+- The inline summary table was removed so the PDF is the single source of truth.
 
 ### 5.9 Contact Me
 
@@ -178,7 +183,7 @@ Each card includes a certificate image, the year shown on the certificate, a cat
 - A keyboard-accessible **Skip to main content** link.
 - Semantic landmarks and heading hierarchy.
 - Visible `:focus-visible` styles.
-- ARIA attributes for the mobile menu, filters, progress bars, form errors, and live regions.
+- ARIA attributes for the mobile menu, filters, layout toggle, form errors, and live regions.
 - `prefers-reduced-motion` support.
 - A print stylesheet that isolates the resume when printing.
 - Content remains readable if JavaScript is disabled; the `.js` class ensures reveal animations only hide content when JavaScript can reveal it again.
@@ -192,7 +197,7 @@ Each card includes a certificate image, the year shown on the certificate, a cat
 | Markup | **HTML5** | Semantic structure, forms, tables, media, accessibility |
 | Styling | **CSS3** | Custom properties, Flexbox, Grid, animations, media queries, theming |
 | Interactivity | **Vanilla JavaScript (ES6+)** | DOM manipulation, events, theme persistence, filtering, validation |
-| Browser APIs | **IntersectionObserver** | Scroll reveals and skill-bar triggers |
+| Browser APIs | **IntersectionObserver** | Scroll reveals |
 | Browser APIs | **localStorage** | Persisting the chosen theme |
 | Browser APIs | **Web Animations API** | Subtle project-card entrance animation when filtering |
 | Typography | **Google Fonts — Sora & Inter** | Modern heading and body typefaces |
@@ -229,7 +234,7 @@ Personal Portfolio Website
 ├── Main Content
 │   ├── #home ............. Hero, intro, CTAs, circular photo, social links
 │   ├── #about ............ Biography, education, goals, mission, interests, quick facts
-│   ├── #skills ........... Technical and soft skill bars
+│   ├── #skills ........... Technical and soft skill cards
 │   ├── #education ........ Elementary → JHS → SHS → College gallery with photo frames
 │   ├── #projects ......... Filterable grid: portfolio, breadboarding, power supply
 │   ├── #achievements ..... Academic, training, competition, leadership cards
@@ -258,7 +263,7 @@ PORTFOLIO/
 │   ├── pic1.jpg – pic11.jpg
 │   ├── graduation-college.svg
 │   ├── profile-placeholder.svg
-│   ├── project-portfolio.svg
+│   ├── project-home.jpg
 │   └── resume.pdf
 ├── docs/
 │   ├── PROJECT_DOCUMENTATION.md
@@ -288,11 +293,11 @@ PORTFOLIO/
 
 **Solution:** A tiny inline script in the `<head>` reads `localStorage` (or the system preference) and sets `data-theme` before the page paints. The main script then synchronizes the toggle button, browser theme color, and system-preference listener.
 
-### Challenge 4: Animating skill bars only when they become visible
+### Challenge 4: Showing the real resume without duplicating it
 
-**Problem:** CSS animations that start immediately would finish before the visitor scrolled to the skills section, making the animation pointless.
+**Problem:** A hand-built HTML resume preview duplicates the PDF and can quietly drift out of date when the CV changes.
 
-**Solution:** `IntersectionObserver` watches each skill card and adds an `is-visible` class when it enters the viewport. CSS transitions the bars from `scaleX(0)` to `scaleX(1)`. The `.js` class is added in the head, so without JavaScript the bars render at full width instead of staying empty. Reduced-motion users see the final state immediately.
+**Solution:** The resume section embeds `assets/resume.pdf` directly in a portrait viewer with `#view=FitH`, alongside **Open in new tab** and **Download Resume** actions. A fallback link covers browsers that cannot display PDFs inline, and print styles keep the resume section while hiding the rest of the page. Replacing the PDF updates everything at once.
 
 ### Challenge 5: Giving useful form feedback without a backend
 
@@ -302,9 +307,9 @@ PORTFOLIO/
 
 ### Challenge 6: Keeping the layout stable across screen sizes
 
-**Problem:** Floating photo cards, a wide resume table, and three-column grids initially risked horizontal scrolling on smaller screens.
+**Problem:** Floating photo cards, wide multi-column grids, and the optional portrait reading mode initially risked horizontal scrolling on smaller screens.
 
-**Solution:** Used `minmax(0, 1fr)` grid tracks, `overflow-x: auto` for the resume table, fluid `clamp()` spacing, and dedicated breakpoints that stack grids and reposition or simplify floating cards. The layout was tested at several widths, and the document's `scrollWidth` was compared with its `clientWidth` to confirm there was no horizontal overflow.
+**Solution:** Used `minmax(0, 1fr)` grid tracks, fluid `clamp()` spacing, and dedicated breakpoints that stack grids and reposition or simplify floating cards. The portrait layout is an attribute-driven mode that narrows the content column and forces every major grid to one column, while the header keeps enough width for the navigation. The layout was tested at several widths in both modes, and the document's `scrollWidth` was compared with its `clientWidth` to confirm there was no horizontal overflow.
 
 ### Challenge 7: Filtering projects without breaking the scroll-reveal animation
 

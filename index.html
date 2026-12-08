@@ -19,7 +19,7 @@
   <!-- Styles -->
   <link rel="stylesheet" href="style.css">
 
-  <!-- Apply the saved theme before paint to prevent a flash of the wrong theme -->
+  <!-- Apply the saved theme and layout before paint to prevent a flash -->
   <script>
     (function () {
       try {
@@ -28,6 +28,12 @@
         document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
       } catch (error) {
         /* localStorage can be unavailable in private browsing — fall back to light */
+      }
+      try {
+        var layout = localStorage.getItem("portfolio-layout");
+        document.documentElement.setAttribute("data-layout", layout === "portrait" ? "portrait" : "landscape");
+      } catch (error) {
+        document.documentElement.setAttribute("data-layout", "landscape");
       }
       document.documentElement.classList.add("js");
     })();
@@ -55,6 +61,12 @@
     </symbol>
     <symbol id="icon-moon" viewBox="0 0 24 24">
       <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="icon-landscape" viewBox="0 0 24 24">
+      <rect x="2.5" y="6" width="19" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
+    </symbol>
+    <symbol id="icon-portrait" viewBox="0 0 24 24">
+      <rect x="6" y="2.5" width="12" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="2" />
     </symbol>
     <symbol id="icon-arrow-right" viewBox="0 0 24 24">
       <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -118,6 +130,15 @@
       <path d="m21 3-7.5 18-3.2-7.3L3 10.5 21 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       <path d="M21 3l-10.7 10.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
     </symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24">
+      <path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="18" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="2" />
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" />
+      <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" />
+    </symbol>
   </svg>
 
   <!-- ============================================================
@@ -146,6 +167,12 @@
       </nav>
 
       <div class="nav-actions">
+        <!-- Layout switcher: landscape (wide) or portrait (reading column) -->
+        <button class="icon-btn layout-toggle" id="layout-toggle" type="button" aria-label="Switch to portrait layout" aria-pressed="false" title="Switch layout">
+          <svg class="icon icon-landscape" aria-hidden="true"><use href="#icon-landscape"></use></svg>
+          <svg class="icon icon-portrait" aria-hidden="true"><use href="#icon-portrait"></use></svg>
+        </button>
+
         <!-- Theme switcher: dark mode is persisted with localStorage -->
         <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
           <svg class="icon icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
@@ -214,14 +241,11 @@
 
           <div class="hero-socials">
             <span class="hero-socials-label">Find me on</span>
-            <a class="social-link" href="https://www.facebook.com/your-profile" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile">
+            <a class="social-link" href="https://www.facebook.com/alyssa.cabral.71" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile">
               <svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg>
             </a>
-            <a class="social-link" href="https://www.instagram.com/your-profile" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+            <a class="social-link" href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Ftyangieee_e%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFUUlZKUmN6WWZ1SU5QejRlc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH8ybKQWBW-xWbv35TlSuRocTcqgb0aKu-DfPIExdWbpwsPMwYt5lDGsXAf-N_aem_GaVHK7t-BBMYd045k0u_OQ&amp;h=AUA2QJJnIKVjzKh0KB5MPDq2B4-TZchGek4kF6ZkBclt5jjop5L81OSLTM2LlUvG5qJcoOY_UOS9Cul-KQN_ulMNW3r9UcbGnvVtTKGBfurJcM9MRkrgffqdnQDZfv3p_QcMH-wGZaxokbYXUSC1" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
               <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
-            </a>
-            <a class="social-link" href="mailto:alyssa.cabral@example.com" aria-label="Send an email">
-              <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
             </a>
           </div>
 
@@ -288,7 +312,7 @@
          ============================================================ -->
     <section class="section" id="about">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head section-head--center reveal">
           <p class="eyebrow">About Me</p>
           <h2>Driven by curiosity, guided by purpose.</h2>
           <p>
@@ -299,37 +323,48 @@
         </header>
 
         <div class="about-grid">
+          <figure class="about-photo reveal">
+            <img src="assets/pic11.jpg" alt="Professional photo of Alyssa Samrano Cabral" width="1254" height="1254" loading="lazy">
+          </figure>
+
           <div class="about-copy reveal">
-            <p class="about-label">Full Name</p>
+            <p class="about-label">Short Biography</p>
             <h3 class="about-name">Alyssa Samrano Cabral</h3>
-
-            <h4 class="about-subtitle">Short Biography</h4>
-            <p>
-              I am a third-year Bachelor of Science in Computer Engineering student. Fueled by
-              my family’s dedication, I combine curiosity for technology with passion to create
-              practical, meaningful innovations for the community.
+            <p class="about-bio">
+              I am Alyssa, also known as Mutya, a third-year Bachelor of Science in Computer
+              Engineering student at Sultan Kudarat State University. My journey in this course
+              was not something I initially expected, yet I have grown to embrace every challenge
+              along the way. I am deeply motivated and fueled by my family’s dedication, which
+              pushes me to strive harder each day. Beyond building a promising future to make my
+              family proud, I also aspire to innovate useful and practical solutions that can
+              benefit and help our community.
             </p>
 
-            <h4 class="about-subtitle">Career Goals &amp; Aspirations</h4>
-            <p>
-              My aspiration is to be a competent computer engineer. I hope to design dependable
-              technological solutions that benefit society and repay all the sacrifices my
-              family has made for me.
-            </p>
+            <div class="about-topics">
+              <article class="about-topic">
+                <h4 class="about-subtitle">Career Goals &amp; Aspirations</h4>
+                <p>
+                  My aspiration is to be a competent computer engineer. I hope to design dependable
+                  technological solutions that benefit society and repay all the sacrifices my
+                  family has made for me.
+                </p>
+              </article>
 
-            <h4 class="about-subtitle">Personal Interests &amp; Hobbies</h4>
-            <p>
-              I enjoy exploring emerging technologies, practicing programming, reading tech
-              insights, listening to music, and cherishing time with my family.
-            </p>
-
-            <ul class="interest-tags" aria-label="Personal interests and hobbies">
-              <li>Emerging technologies</li>
-              <li>Programming</li>
-              <li>Tech insights</li>
-              <li>Music</li>
-              <li>Family time</li>
-            </ul>
+              <article class="about-topic">
+                <h4 class="about-subtitle">Personal Interests &amp; Hobbies</h4>
+                <p>
+                  I enjoy exploring emerging technologies, practicing programming, reading tech
+                  insights, listening to music, and cherishing time with my family.
+                </p>
+                <ul class="interest-tags" aria-label="Personal interests and hobbies">
+                  <li>Emerging technologies</li>
+                  <li>Programming</li>
+                  <li>Tech insights</li>
+                  <li>Music</li>
+                  <li>Family time</li>
+                </ul>
+              </article>
+            </div>
 
             <blockquote class="quote-card mission-card">
               <svg class="icon" aria-hidden="true"><use href="#icon-sparkles"></use></svg>
@@ -339,64 +374,6 @@
               </p>
             </blockquote>
           </div>
-
-          <aside class="about-aside reveal" aria-label="Quick facts and educational background">
-            <div class="info-card">
-              <h3 class="info-card-title">Quick facts</h3>
-              <ul class="fact-list">
-                <li>
-                  <span class="fact-label">Full name</span>
-                  <span class="fact-value">Alyssa Samrano Cabral</span>
-                </li>
-                <li>
-                  <span class="fact-label">Degree</span>
-                  <span class="fact-value">BS Computer Engineering</span>
-                </li>
-                <li>
-                  <span class="fact-label">Year level</span>
-                  <span class="fact-value">3rd Year</span>
-                </li>
-                <li>
-                  <span class="fact-label">Expected graduation</span>
-                  <span class="fact-value">2028</span>
-                </li>
-                <li>
-                  <span class="fact-label">University</span>
-                  <span class="fact-value">Sultan Kudarat State University</span>
-                </li>
-                <li>
-                  <span class="fact-label">Location</span>
-                  <span class="fact-value">Senator Ninoy Aquino, Sultan Kudarat</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="info-card">
-              <h3 class="info-card-title">Educational Background</h3>
-              <ul class="education-list">
-                <li>
-                  <span class="education-level">Elementary</span>
-                  <span class="education-school">SEWOD Elementary School</span>
-                  <span class="education-years">2012 — 2018</span>
-                </li>
-                <li>
-                  <span class="education-level">Junior High School</span>
-                  <span class="education-school">SEWOD National High School</span>
-                  <span class="education-years">2018 — 2022</span>
-                </li>
-                <li>
-                  <span class="education-level">Senior High School</span>
-                  <span class="education-school">Isulan National High School · HUMSS Strand</span>
-                  <span class="education-years">2022 — 2024</span>
-                </li>
-                <li>
-                  <span class="education-level">College (Present)</span>
-                  <span class="education-school">Sultan Kudarat State University</span>
-                  <span class="education-years">BS Computer Engineering · 2024 — 2028 (Expected)</span>
-                </li>
-              </ul>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
@@ -406,7 +383,7 @@
          ============================================================ -->
     <section class="section section--muted" id="skills">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head section-head--center reveal">
           <p class="eyebrow">My Skills</p>
           <h2>The tools I use to bring ideas to life.</h2>
           <p>
@@ -415,135 +392,82 @@
           </p>
         </header>
 
-        <div class="skills-block">
-          <h3 class="skills-heading">
-            <span class="heading-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></span>
-            Technical Skills
-          </h3>
+        <div class="skills-layout">
+          <div class="skills-block">
+            <h3 class="skills-heading">
+              <span class="heading-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></span>
+              Technical Skills
+            </h3>
 
-          <!--
-            Custom progress bars are used instead of <progress> so the gradient fill can
-            be animated smoothly. Each track keeps role="progressbar" + aria-valuenow.
-            The `prefer-native-element` validator rule is disabled in .htmlvalidate.json.
-          -->
+          <!-- Each card shows only the skill badge and name, arranged in a clean grid. -->
           <div class="skill-grid">
-            <article class="skill-card reveal" style="--i: 0">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="html">HTML</span>
                 <span class="skill-name">HTML</span>
-                <span class="skill-value">92%</span>
-              </div>
-              <p class="skill-note">Semantic markup &amp; accessibility</p>
-              <div class="skill-track" role="progressbar" aria-label="HTML proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92">
-                <span class="skill-fill" style="--level: 92%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 1">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="css">CSS</span>
                 <span class="skill-name">CSS</span>
-                <span class="skill-value">88%</span>
-              </div>
-              <p class="skill-note">Flexbox, Grid &amp; responsive design</p>
-              <div class="skill-track" role="progressbar" aria-label="CSS proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
-                <span class="skill-fill" style="--level: 88%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 2">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="js">JS</span>
                 <span class="skill-name">JavaScript</span>
-                <span class="skill-value">82%</span>
-              </div>
-              <p class="skill-note">DOM, events &amp; modern ES6+</p>
-              <div class="skill-track" role="progressbar" aria-label="JavaScript proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82">
-                <span class="skill-fill" style="--level: 82%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 3">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="php">PHP</span>
                 <span class="skill-name">PHP</span>
-                <span class="skill-value">75%</span>
-              </div>
-              <p class="skill-note">Server-side scripting &amp; sessions</p>
-              <div class="skill-track" role="progressbar" aria-label="PHP proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75">
-                <span class="skill-fill" style="--level: 75%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 4">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="sql">SQL</span>
                 <span class="skill-name">MySQL</span>
-                <span class="skill-value">72%</span>
-              </div>
-              <p class="skill-note">Data modeling &amp; queries</p>
-              <div class="skill-track" role="progressbar" aria-label="MySQL proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72">
-                <span class="skill-fill" style="--level: 72%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 5">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="cpp">C++</span>
                 <span class="skill-name">C / C++</span>
-                <span class="skill-value">78%</span>
-              </div>
-              <p class="skill-note">Algorithms &amp; microcontroller logic</p>
-              <div class="skill-track" role="progressbar" aria-label="C and C++ proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78">
-                <span class="skill-fill" style="--level: 78%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 6">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="py">PY</span>
                 <span class="skill-name">Python</span>
-                <span class="skill-value">68%</span>
-              </div>
-              <p class="skill-note">Scripting &amp; data handling</p>
-              <div class="skill-track" role="progressbar" aria-label="Python proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68">
-                <span class="skill-fill" style="--level: 68%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 7">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="arduino">A</span>
                 <span class="skill-name">Arduino / Embedded</span>
-                <span class="skill-value">85%</span>
-              </div>
-              <p class="skill-note">Sensors, actuators &amp; prototyping</p>
-              <div class="skill-track" role="progressbar" aria-label="Arduino and embedded systems proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85">
-                <span class="skill-fill" style="--level: 85%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 8">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="cad">CAD</span>
                 <span class="skill-name">AutoCAD</span>
-                <span class="skill-value">80%</span>
-              </div>
-              <p class="skill-note">2D drafting &amp; technical drawing</p>
-              <div class="skill-track" role="progressbar" aria-label="AutoCAD proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80">
-                <span class="skill-fill" style="--level: 80%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 9">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="git">Git</span>
                 <span class="skill-name">Git &amp; GitHub</span>
-                <span class="skill-value">76%</span>
-              </div>
-              <p class="skill-note">Version control &amp; collaboration</p>
-              <div class="skill-track" role="progressbar" aria-label="Git and GitHub proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76">
-                <span class="skill-fill" style="--level: 76%"></span>
               </div>
             </article>
           </div>
@@ -555,75 +479,45 @@
             Soft Skills
           </h3>
           <div class="skill-grid skill-grid--soft">
-            <article class="skill-card reveal" style="--i: 0">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="soft">CM</span>
                 <span class="skill-name">Communication</span>
-                <span class="skill-value">90%</span>
-              </div>
-              <p class="skill-note">Clear explanations and active listening</p>
-              <div class="skill-track" role="progressbar" aria-label="Communication proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90">
-                <span class="skill-fill" style="--level: 90%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 1">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="soft">TW</span>
                 <span class="skill-name">Teamwork</span>
-                <span class="skill-value">92%</span>
-              </div>
-              <p class="skill-note">Collaboration and shared responsibility</p>
-              <div class="skill-track" role="progressbar" aria-label="Teamwork proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92">
-                <span class="skill-fill" style="--level: 92%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 2">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="soft">TM</span>
                 <span class="skill-name">Time Management</span>
-                <span class="skill-value">86%</span>
-              </div>
-              <p class="skill-note">Prioritizing tasks and meeting deadlines</p>
-              <div class="skill-track" role="progressbar" aria-label="Time management proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86">
-                <span class="skill-fill" style="--level: 86%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 3">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="soft">AD</span>
                 <span class="skill-name">Attention to Detail</span>
-                <span class="skill-value">88%</span>
-              </div>
-              <p class="skill-note">Careful, accurate work</p>
-              <div class="skill-track" role="progressbar" aria-label="Attention to detail proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="88">
-                <span class="skill-fill" style="--level: 88%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 4">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="soft">CR</span>
                 <span class="skill-name">Creativity</span>
-                <span class="skill-value">84%</span>
-              </div>
-              <p class="skill-note">Fresh ideas and thoughtful solutions</p>
-              <div class="skill-track" role="progressbar" aria-label="Creativity proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84">
-                <span class="skill-fill" style="--level: 84%"></span>
               </div>
             </article>
 
-            <article class="skill-card reveal" style="--i: 5">
+            <article class="skill-card reveal">
               <div class="skill-top">
                 <span class="skill-badge" data-tone="soft">WL</span>
                 <span class="skill-name">Willingness to Learn</span>
-                <span class="skill-value">95%</span>
-              </div>
-              <p class="skill-note">Curious, coachable, and always improving</p>
-              <div class="skill-track" role="progressbar" aria-label="Willingness to learn proficiency" aria-valuemin="0" aria-valuemax="100" aria-valuenow="95">
-                <span class="skill-fill" style="--level: 95%"></span>
               </div>
             </article>
           </div>
@@ -636,7 +530,7 @@
          ============================================================ -->
     <section class="section" id="education">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head section-head--center reveal">
           <p class="eyebrow">Educational Background</p>
           <h2>A learning journey, one stage at a time.</h2>
           <p>
@@ -657,7 +551,7 @@
                 <span class="education-level">Elementary</span>
                 <span class="education-years">2012 — 2018</span>
               </div>
-              <h3>SEWOD Elementary School</h3>
+              <h3>Sewod Elementary School</h3>
               <p class="education-caption">
                 I completed my elementary education where I first built my curiosity for
                 learning and learned good values from my teachers.
@@ -674,11 +568,14 @@
                 <span class="education-level">Junior High School</span>
                 <span class="education-years">2018 — 2022</span>
               </div>
-              <h3>SEWOD National High School</h3>
+              <h3>Sewod National High School</h3>
               <p class="education-caption">
-                My junior high journey helped me discover more of my capabilities and prepared
-                me for senior high school.
+                I graduated junior high school with honors. This stage helped me discover more
+                of my capabilities and prepared me for senior high school.
               </p>
+              <ul class="education-honors" aria-label="Junior high awards">
+                <li>Graduated with Honors</li>
+              </ul>
             </div>
           </article>
 
@@ -695,14 +592,20 @@
               <p class="education-program">HUMSS Strand</p>
               <p class="education-caption">
                 I took the HUMSS strand, which greatly developed my communication skills and my
-                understanding of people and society.
+                understanding of people and society. I graduated with high honors.
               </p>
+              <ul class="education-honors" aria-label="Senior high awards">
+                <li>Graduated with High Honors</li>
+                <li>Best in Research</li>
+                <li>Best in Immersion</li>
+                <li>Perfect Attendance</li>
+              </ul>
             </div>
           </article>
 
           <article class="education-card education-card--current reveal">
             <figure class="education-photo">
-              <img src="assets/graduation-college.svg" alt="Placeholder for Alyssa's college graduation photo" width="480" height="600" loading="lazy">
+              <img src="assets/pic12.jpg" alt="Alyssa's photo at Sultan Kudarat State University" width="1536" height="2048" loading="lazy">
             </figure>
             <div class="education-body">
               <div class="education-meta">
@@ -726,7 +629,7 @@
          ============================================================ -->
     <section class="section section--muted" id="projects">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head section-head--center reveal">
           <p class="eyebrow">My Projects</p>
           <h2>Selected work from the web &amp; the workbench.</h2>
           <p>
@@ -749,9 +652,10 @@
              Keep data-category="web" or "hardware" so the filter keeps working. -->
         <div class="project-grid">
           <article class="project-card project-card--featured reveal" data-category="web">
-            <div class="project-thumb">
-              <img src="assets/project-portfolio.svg" alt="Screenshot of the Personal Portfolio Website" width="800" height="500" loading="lazy">
+            <div class="project-thumb project-thumb--live">
+              <img src="assets/project-home.jpg" alt="Home page of Alyssa's Personal Portfolio Website" width="1440" height="1023" loading="lazy">
               <span class="project-category">Web Development</span>
+              <span class="project-live"><span class="project-live-dot" aria-hidden="true"></span> Home page preview</span>
             </div>
             <div class="project-body">
               <h3>Personal Portfolio Website</h3>
@@ -829,7 +733,7 @@
          ============================================================ -->
     <section class="section" id="achievements">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head section-head--center reveal">
           <p class="eyebrow">Achievements &amp; Certificates</p>
           <h2>Milestones worth remembering.</h2>
           <p>
@@ -921,21 +825,21 @@
          ============================================================ -->
     <section class="section section--muted" id="resume">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head section-head--center reveal">
           <p class="eyebrow">My Resume</p>
           <h2>A quick look at my curriculum vitae.</h2>
           <p>
-            The on-page summary below is also available as a downloadable PDF for
-            recruiters and internship applications.
+            View my resume below, or download a copy for recruiters and internship
+            applications.
           </p>
         </header>
 
         <div class="resume-layout">
           <aside class="resume-aside reveal" aria-label="Resume download">
-            <h3>Everything in one document.</h3>
+            <h3>My resume, in one PDF.</h3>
             <p>
-              My resume covers my education, technical and soft skills, project experience, and
-              certificates. The downloadable PDF mirrors the preview below.
+              Education, technical and soft skills, project experience, and certificates. Read it
+              below or download a copy.
             </p>
             <a class="btn btn-primary" href="assets/resume.pdf" download>
               <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
@@ -947,119 +851,24 @@
             </p>
           </aside>
 
-          <!-- CV preview: a compact, screen-friendly version of the PDF -->
-          <article class="resume-paper reveal" aria-label="Resume preview">
-            <header class="cv-header">
-              <div>
-                <h3>Alyssa Samrano Cabral</h3>
-                <p class="cv-role">BS Computer Engineering Student · 3rd Year</p>
-              </div>
-              <ul class="cv-contact">
-                <li><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> alyssa.cabral@example.com</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> +63&nbsp;912&nbsp;345&nbsp;6789</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Senator Ninoy Aquino, Sultan Kudarat</li>
-              </ul>
-            </header>
-
-            <section class="cv-section">
-              <h4>Profile</h4>
-              <p>
-                A third-year BS Computer Engineering student at Sultan Kudarat State University,
-                from Senator Ninoy Aquino, Sultan Kudarat. Curious about technology and driven to
-                build practical, community-focused solutions across front-end development,
-                embedded systems, and hardware prototyping. Seeking an internship or
-                collaboration where I can contribute and keep learning.
-              </p>
-            </section>
-
-            <section class="cv-section">
-              <h4>Education</h4>
-              <div class="table-wrap">
-                <table class="cv-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">Level</th>
-                      <th scope="col">Institution</th>
-                      <th scope="col">Year</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>College</td>
-                      <td>BS Computer Engineering, Sultan Kudarat State University</td>
-                      <td>2024 — 2028 (Expected)</td>
-                    </tr>
-                    <tr>
-                      <td>Senior High</td>
-                      <td>Isulan National High School · HUMSS</td>
-                      <td>2022 — 2024</td>
-                    </tr>
-                    <tr>
-                      <td>Junior High</td>
-                      <td>SEWOD National High School</td>
-                      <td>2018 — 2022</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-
-            <div class="cv-columns">
-              <section class="cv-section">
-                <h4>Technical Skills</h4>
-                <ul class="cv-list">
-                  <li><strong>Front-end:</strong> HTML, CSS, JavaScript</li>
-                  <li><strong>Back-end &amp; data:</strong> PHP, MySQL</li>
-                  <li><strong>Programming:</strong> C / C++, Python</li>
-                  <li><strong>Hardware:</strong> Arduino, embedded systems, sensors, IoT</li>
-                  <li><strong>Tools:</strong> Git &amp; GitHub, VS Code, AutoCAD</li>
-                </ul>
-              </section>
-
-              <section class="cv-section">
-                <h4>Soft Skills</h4>
-                <ul class="cv-list">
-                  <li>Communication · Teamwork</li>
-                  <li>Time Management · Attention to Detail</li>
-                  <li>Creativity · Willingness to Learn</li>
-                </ul>
-              </section>
+          <!-- The resume is shown as the actual PDF, embedded cleanly in portrait. -->
+          <div class="resume-viewer reveal">
+            <div class="resume-viewer-bar">
+              <span class="resume-viewer-label">Resume PDF · A4 portrait · 2 pages</span>
+              <a class="resume-open" href="assets/resume.pdf" target="_blank" rel="noopener">
+                Open in new tab
+              </a>
             </div>
-
-            <section class="cv-section">
-              <h4>Projects</h4>
-              <ul class="cv-list cv-list--dash">
-                <li>
-                  <strong>Personal Portfolio Website</strong> — solo designer &amp; developer.
-                  Responsive, accessible site built with semantic HTML, CSS, and vanilla
-                  JavaScript.
-                </li>
-                <li>
-                  <strong>Breadboarding</strong> — solo project. Component placement, wiring,
-                  and circuit testing on a breadboard.
-                </li>
-                <li>
-                  <strong>Power Supply Project</strong> — by pair. Regulated DC power supply
-                  built and tested from rectification through filtering and voltage regulation.
-                </li>
-              </ul>
-            </section>
-
-            <section class="cv-section">
-              <h4>Certificates &amp; Achievements</h4>
-              <ul class="cv-list cv-list--dash">
-                <li>10th ICpEP.se Regional Convention participant, General Santos City, 2026.</li>
-                <li>Best Research Paper presenter recognition, Isulan National High School, 2024.</li>
-                <li>Certificate of Participation, FitFest 2024, SKSU Isulan Campus, 2024.</li>
-                <li>NSTP Leadership Recognition, A.Y. 2024–2025, Sultan Kudarat State University, 2025.</li>
-              </ul>
-            </section>
-
-            <section class="cv-section">
-              <h4>References</h4>
-              <p>Available upon request.</p>
-            </section>
-          </article>
+            <iframe
+              class="resume-embed"
+              src="assets/resume.pdf#view=FitH"
+              title="Alyssa Samrano Cabral's resume PDF"
+              loading="lazy"></iframe>
+            <p class="resume-fallback">
+              Can't see the PDF?
+              <a href="assets/resume.pdf" download>Download the resume instead.</a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1069,7 +878,7 @@
          ============================================================ -->
     <section class="section" id="contact">
       <div class="container">
-        <header class="section-head reveal">
+        <header class="section-head section-head--center reveal">
           <p class="eyebrow">Contact Me</p>
           <h2>Let's build something together.</h2>
           <p>
@@ -1089,17 +898,19 @@
 
             <ul class="contact-list">
               <li>
-                <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></span>
+                <a class="contact-icon" href="mailto:alyssacabral@sksu.edu.ph" aria-label="Email Alyssa">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
+                </a>
                 <span>
                   <small>Email</small>
-                  <a href="mailto:alyssa.cabral@example.com">alyssa.cabral@example.com</a>
+                  <a href="mailto:alyssacabral@sksu.edu.ph">alyssacabral@sksu.edu.ph</a>
                 </span>
               </li>
               <li>
                 <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg></span>
                 <span>
-                  <small>Phone (optional)</small>
-                  <a href="tel:+639123456789">+63&nbsp;912&nbsp;345&nbsp;6789</a>
+                  <small>Phone</small>
+                  <a href="tel:+639120400530">0912&nbsp;040&nbsp;0530</a>
                 </span>
               </li>
               <li>
@@ -1112,11 +923,11 @@
             </ul>
 
             <div class="contact-socials">
-              <a href="https://www.facebook.com/your-profile" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.facebook.com/alyssa.cabral.71" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg>
                 Facebook
               </a>
-              <a href="https://www.instagram.com/your-profile" target="_blank" rel="noopener noreferrer">
+              <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Ftyangieee_e%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFUUlZKUmN6WWZ1SU5QejRlc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH8ybKQWBW-xWbv35TlSuRocTcqgb0aKu-DfPIExdWbpwsPMwYt5lDGsXAf-N_aem_GaVHK7t-BBMYd045k0u_OQ&amp;h=AUA2QJJnIKVjzKh0KB5MPDq2B4-TZchGek4kF6ZkBclt5jjop5L81OSLTM2LlUvG5qJcoOY_UOS9Cul-KQN_ulMNW3r9UcbGnvVtTKGBfurJcM9MRkrgffqdnQDZfv3p_QcMH-wGZaxokbYXUSC1" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
                 Instagram
               </a>
@@ -1140,8 +951,8 @@
             <h3>Send a message</h3>
             <p class="form-intro">Fields marked with <span aria-hidden="true">*</span> are required.</p>
 
-            <!-- Front-end demonstration form: no data leaves the page -->
-            <form class="contact-form" id="contact-form" novalidate>
+            <!-- Messages are delivered through Formspree -->
+            <form class="contact-form" id="contact-form" action="https://formspree.io/f/mjyrkojb" method="POST" novalidate>
               <div class="form-row">
                 <div class="field">
                   <label for="name">Full name <span aria-hidden="true">*</span></label>
@@ -1177,8 +988,7 @@
               </button>
 
               <p class="form-disclaimer">
-                This is a front-end demonstration. The form validates your input in the
-                browser only — it does not send data to a server.
+                Your message is sent securely through Formspree and delivered straight to my inbox.
               </p>
 
               <!-- Success / demo confirmation banner -->
@@ -1187,11 +997,9 @@
                   <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
                 </span>
                 <div>
-                  <strong>Demo submission received!</strong>
-                  <p>
-                    Your input passed validation, but this is a front-end demonstration — no
-                    message was actually sent. Connect a backend or form service to make it
-                    live.
+                  <strong id="form-banner-title">Message sent!</strong>
+                  <p id="form-banner-text">
+                    Thanks for reaching out. Your message was delivered and I'll get back to you soon.
                   </p>
                 </div>
                 <button class="form-banner-close" id="form-banner-close" type="button" aria-label="Dismiss confirmation">
@@ -1234,17 +1042,17 @@
       <div class="footer-socials">
         <h3>Connect</h3>
         <div class="footer-social-links">
-          <a href="https://www.facebook.com/your-profile" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <a href="https://www.facebook.com/alyssa.cabral.71" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg>
           </a>
-          <a href="https://www.instagram.com/your-profile" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Ftyangieee_e%3Ffbclid%3DIwZXh0bgNhZW0CMTAAcGRvZgVicmlkETFUUlZKUmN6WWZ1SU5QejRlc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABH8ybKQWBW-xWbv35TlSuRocTcqgb0aKu-DfPIExdWbpwsPMwYt5lDGsXAf-N_aem_GaVHK7t-BBMYd045k0u_OQ&amp;h=AUA2QJJnIKVjzKh0KB5MPDq2B4-TZchGek4kF6ZkBclt5jjop5L81OSLTM2LlUvG5qJcoOY_UOS9Cul-KQN_ulMNW3r9UcbGnvVtTKGBfurJcM9MRkrgffqdnQDZfv3p_QcMH-wGZaxokbYXUSC1" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg>
           </a>
-          <a href="mailto:alyssa.cabral@example.com" aria-label="Email">
+          <a href="mailto:alyssacabral@sksu.edu.ph" aria-label="Email">
             <svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg>
           </a>
         </div>
-        <a class="footer-email" href="mailto:alyssa.cabral@example.com">alyssa.cabral@example.com</a>
+        <a class="footer-email" href="mailto:alyssacabral@sksu.edu.ph">alyssacabral@sksu.edu.ph</a>
       </div>
     </div>
 
@@ -1253,6 +1061,12 @@
       <p>Designed &amp; built with HTML, CSS &amp; vanilla JavaScript.</p>
     </div>
   </footer>
+
+  <!-- Background music (audio from vid1) -->
+  <audio id="bg-music" src="assets/vid1.mp4" loop preload="none"></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
+    <svg class="icon" aria-hidden="true"><use href="#icon-music"></use></svg>
+  </button>
 
   <!-- Floating scroll-to-top control -->
   <button class="scroll-top" id="scroll-top" type="button" aria-label="Scroll back to top">

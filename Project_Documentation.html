@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project Documentation — Alyssa.dev Personal Portfolio</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body {
+    font-family: "Segoe UI", Calibri, Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #1f2430;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 8px;
+  }
+  h1 { font-size: 22pt; color: #8d2f4f; margin-bottom: 4px; }
+  h2 {
+    font-size: 15pt; color: #8d2f4f;
+    border-bottom: 2px solid #d8b174;
+    padding-bottom: 4px; margin-top: 26px;
+  }
+  h3 { font-size: 12pt; color: #4b2537; margin-top: 16px; }
+  p { margin: 6px 0; }
+  ul, ol { margin: 6px 0 6px 18px; }
+  li { margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 10pt; }
+  th, td { border: 1px solid #b9b3b5; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f6e9ee; }
+  .meta { color: #555; font-size: 10.5pt; margin: 2px 0; }
+  .cover { text-align: center; margin: 40px 0 30px; }
+  .cover h1 { font-size: 26pt; }
+  .cover .sub { font-size: 13pt; color: #4b2537; }
+  .cover .small { color: #666; margin-top: 18px; }
+  pre {
+    background: #f7f4f5; border: 1px solid #ddd;
+    padding: 10px; font-size: 9.5pt; white-space: pre-wrap;
+  }
+  figure { margin: 14px 0 22px; page-break-inside: avoid; }
+  figure img { width: 100%; border: 1px solid #ccc; }
+  figcaption { font-size: 9.5pt; color: #555; margin-top: 4px; text-align: center; }
+  .pagebreak { page-break-before: always; }
+  blockquote { margin: 10px 0; padding-left: 12px; border-left: 3px solid #d8b174; color: #555; }
+  .note { font-style: italic; color: #666; }
+  footer { margin-top: 30px; font-size: 9.5pt; color: #777; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Project Documentation</h1>
+  <p class="sub"><strong>Alyssa.dev — Personal Portfolio Website</strong></p>
+  <p class="small">A responsive personal portfolio website built with HTML, CSS, and vanilla JavaScript.</p>
+</div>
+
+<p class="meta"><strong>Student:</strong> Alyssa Samrano Cabral</p>
+<p class="meta"><strong>Program:</strong> BS Computer Engineering (3rd Year)</p>
+<p class="meta"><strong>University:</strong> Sultan Kudarat State University</p>
+<p class="meta"><strong>Email:</strong> alyssacabral@sksu.edu.ph</p>
+<p class="meta"><strong>Location:</strong> Senator Ninoy Aquino, Sultan Kudarat</p>
+
+<h2>1. Project Title</h2>
+<p><strong>Alyssa.dev — Personal Portfolio Website</strong></p>
+<p>A responsive personal portfolio website built with HTML, CSS, and vanilla JavaScript.</p>
+
+<h2>2. Introduction and Project Description</h2>
+<p>This project is my personal portfolio website, designed to present who I am, what I have learned, and what I can build. It brings my profile, technical and soft skills, educational background, projects, achievements, resume, and contact information together in one organized, modern web page.</p>
+<p>The website is a single-page application-style site: all major sections live in <code>index.html</code> and are reached through anchor navigation (<code>#home</code>, <code>#about</code>, <code>#skills</code>, <code>#education</code>, <code>#projects</code>, <code>#achievements</code>, <code>#resume</code>, <code>#contact</code>). Styling is handled by one custom stylesheet (<code>style.css</code>) and the behavior is handled by one vanilla JavaScript file (<code>script.js</code>) — no frameworks or build tools are required.</p>
+<p>Key characteristics:</p>
+<ul>
+  <li>Responsive design that adapts from large desktop screens down to mobile phones.</li>
+  <li>Light and Dark themes, with the user's choice remembered between visits.</li>
+  <li>Two reading layouts: <strong>Landscape</strong> (wide, multi-column) and <strong>Portrait</strong> (narrow reading column).</li>
+  <li>Themed to match my personal identity: software pink, gold accents, and a clean, feminine visual style.</li>
+  <li>Includes interactive touches such as scroll-reveal animations, project filtering, click hearts, and background music.</li>
+</ul>
+<p>The website also serves as a practical exercise in front-end development: semantic HTML, modern CSS layout (Grid and Flexbox), CSS custom properties, and accessible, responsive design.</p>
+
+<h2>3. Objectives</h2>
+<ol>
+  <li><strong>Showcase my profile</strong> as a Computer Engineering student at Sultan Kudarat State University.</li>
+  <li><strong>Present my skills</strong>, separating technical skills from soft skills in a clear, organized layout.</li>
+  <li><strong>Document my educational journey</strong> from elementary to college with photos and short descriptions.</li>
+  <li><strong>Display my projects</strong> in a filterable gallery so visitors can explore work by category.</li>
+  <li><strong>Share my achievements and resume</strong> in a way that recruiters and teachers can quickly review.</li>
+  <li><strong>Provide a reliable contact channel</strong> through a validated contact form and direct email links.</li>
+  <li><strong>Practice professional web development</strong> using semantic HTML, responsive CSS, and vanilla JavaScript.</li>
+  <li><strong>Make the site accessible and comfortable to use</strong>, including keyboard navigation, readable contrast, and support for reduced motion.</li>
+</ol>
+
+<h2>4. Target Audience</h2>
+<ul>
+  <li><strong>Recruiters and internship coordinators</strong> reviewing my background and skills.</li>
+  <li><strong>Scholarship and academic evaluators</strong> at Sultan Kudarat State University.</li>
+  <li><strong>Teachers and mentors</strong> who want to see how I apply what I have learned.</li>
+  <li><strong>Classmates and student organizations</strong> looking for collaborations.</li>
+  <li><strong>Clients or community partners</strong> interested in web or embedded-systems work.</li>
+  <li><strong>Family, friends, and anyone</strong> who wants to know more about me.</li>
+</ul>
+
+<h2>5. Website Features and Functionalities</h2>
+
+<h3>Navigation and Layout</h3>
+<ul>
+  <li><strong>Sticky header</strong> with anchor navigation to every section.</li>
+  <li><strong>Mobile navigation menu</strong> that opens and closes with a menu button.</li>
+  <li><strong>Active section highlighting</strong> while scrolling.</li>
+  <li><strong>Skip-to-content link</strong> for keyboard users.</li>
+  <li><strong>Layout switcher</strong>: Landscape (wide) and Portrait (reading column), remembered via <code>localStorage</code>.</li>
+  <li><strong>Theme toggle</strong>: Light and Dark mode, also remembered via <code>localStorage</code>.</li>
+  <li><strong>Scroll-to-top button</strong> that appears after scrolling down.</li>
+</ul>
+
+<h3>Content Sections</h3>
+<ul>
+  <li><strong>Home / Hero</strong>: name, role, short introduction, key statistics, and a professional photo with floating highlight cards.</li>
+  <li><strong>About Me</strong>: centered section header, professional photo on the left, a short biography on the right, plus organized cards for Career Goals &amp; Aspirations and Personal Interests &amp; Hobbies, and a Personal Mission card.</li>
+  <li><strong>Skills</strong>: Technical Skills on the left and Soft Skills on the right, each with icon badges.</li>
+  <li><strong>Education</strong>: a gallery of school cards (Elementary, Junior High, Senior High, College) with framed photos, years, descriptions, and honors.</li>
+  <li><strong>Projects</strong>: a filterable project gallery with category buttons.</li>
+  <li><strong>Achievements</strong>: recognition cards with issuers and details.</li>
+  <li><strong>Resume</strong>: embedded PDF viewer with a download link and a text fallback.</li>
+  <li><strong>Contact</strong>: contact details (email, phone, location), social links, and a message form.</li>
+</ul>
+
+<h3>Interactive Features</h3>
+<ul>
+  <li><strong>Contact form validation</strong> for name, email, subject, and message, with inline error messages.</li>
+  <li><strong>Form submission through Formspree</strong>, so messages are delivered to my email without a custom backend.</li>
+  <li><strong>Character counter</strong> for the message field.</li>
+  <li><strong>Background music toggle</strong> using an audio source, with a colored animated button while playing.</li>
+  <li><strong>Click/tap hearts</strong> micro-animation on mouse or touch.</li>
+  <li><strong>Scroll-reveal animations</strong> for elements as they enter the viewport.</li>
+  <li><strong>Reduced-motion support</strong> for visitors who prefer less animation.</li>
+  <li><strong>Responsive images and SVG icons</strong> for fast loading and sharp visuals.</li>
+</ul>
+
+<h2>6. Technologies and Tools Used</h2>
+<table>
+  <tr><th>Category</th><th>Technology / Tool</th><th>Purpose</th></tr>
+  <tr><td>Markup</td><td><strong>HTML5</strong></td><td>Semantic structure of the page</td></tr>
+  <tr><td>Styling</td><td><strong>CSS3</strong></td><td>Layout, colors, typography, animations</td></tr>
+  <tr><td>CSS features</td><td>Grid, Flexbox, Custom Properties, <code>clamp()</code>, media queries</td><td>Responsive and themeable design</td></tr>
+  <tr><td>Programming</td><td><strong>Vanilla JavaScript (ES6+)</strong></td><td>Interactivity and DOM behavior</td></tr>
+  <tr><td>Form service</td><td><strong>Formspree</strong></td><td>Delivers contact-form messages to my email</td></tr>
+  <tr><td>Fonts</td><td><strong>Google Fonts</strong> (Inter, Sora, League Spartan)</td><td>Typography</td></tr>
+  <tr><td>Graphics</td><td><strong>SVG</strong> (icons and favicon), <strong>JPG</strong> photos</td><td>Visual assets</td></tr>
+  <tr><td>Media</td><td><strong>MP4 audio</strong> (<code>vid1.mp4</code>)</td><td>Background music</td></tr>
+  <tr><td>Documentation</td><td><strong>PDF resume</strong>, Markdown</td><td>Project files</td></tr>
+  <tr><td>Version control</td><td><strong>Git and GitHub</strong></td><td>Tracking and hosting code</td></tr>
+  <tr><td>Editor</td><td><strong>Visual Studio Code</strong></td><td>Development environment</td></tr>
+  <tr><td>Platform</td><td><strong>Web browser</strong> (desktop and mobile)</td><td>Testing and running the site</td></tr>
+</table>
+
+<p><strong>Project files:</strong></p>
+<pre>index.html      - page structure and content
+style.css       - all styling, themes and responsive rules
+script.js       - all interactivity
+assets/         - images, icons, resume PDF, music
+screenshots/    - documentation screenshots (s1-s14)
+Project_Documentation.md - this document</pre>
+
+<h2>7. Website Structure or Sitemap</h2>
+<pre>Alyssa.dev (index.html)
+|
++-- #home         Home / Hero
++-- #about        About Me
+|                  +-- Short Biography
+|                  +-- Career Goals &amp; Aspirations
+|                  +-- Personal Interests &amp; Hobbies
+|                  +-- Personal Mission
++-- #skills       My Skills
+|                  +-- Technical Skills
+|                  +-- Soft Skills
++-- #education    Educational Background
+|                  +-- Elementary
+|                  +-- Junior High School
+|                  +-- Senior High School
+|                  +-- College (Present) - Sultan Kudarat State University
++-- #projects     My Projects (filterable)
++-- #achievements Achievements
++-- #resume       Resume (PDF viewer + download)
++-- #contact      Contact
+|                  +-- Contact details
+|                  +-- Social links
+|                  +-- Message form (Formspree)
++-- Footer         Navigation, socials, email, copyright</pre>
+<p><strong>Supporting files:</strong> <code>style.css</code>, <code>script.js</code>, and the <code>assets/</code> folder (images, icons, resume PDF, background music).</p>
+<p><strong>Global controls:</strong> theme toggle (Light/Dark), layout toggle (Landscape/Portrait), mobile menu, music toggle, scroll-to-top.</p>
+
+<div class="pagebreak"></div>
+<h2>8. Screenshots of Each Website Section</h2>
+<p>The following screenshots document the website's sections and interface states.</p>
+
+<figure><img src="screenshots/s1.png" alt="Screenshot s1"><figcaption>s1</figcaption></figure>
+<figure><img src="screenshots/s2.png" alt="Screenshot s2"><figcaption>s2</figcaption></figure>
+<figure><img src="screenshots/s3.png" alt="Screenshot s3"><figcaption>s3</figcaption></figure>
+<figure><img src="screenshots/s4.png" alt="Screenshot s4"><figcaption>s4</figcaption></figure>
+<figure><img src="screenshots/s5.png" alt="Screenshot s5"><figcaption>s5</figcaption></figure>
+<figure><img src="screenshots/s6.png" alt="Screenshot s6"><figcaption>s6</figcaption></figure>
+<figure><img src="screenshots/s7.png" alt="Screenshot s7"><figcaption>s7</figcaption></figure>
+<figure><img src="screenshots/s8.png" alt="Screenshot s8"><figcaption>s8</figcaption></figure>
+<figure><img src="screenshots/s9.png" alt="Screenshot s9"><figcaption>s9</figcaption></figure>
+<figure><img src="screenshots/s10.png" alt="Screenshot s10"><figcaption>s10</figcaption></figure>
+<figure><img src="screenshots/s11.png" alt="Screenshot s11"><figcaption>s11</figcaption></figure>
+<figure><img src="screenshots/s12.png" alt="Screenshot s12"><figcaption>s12</figcaption></figure>
+<figure><img src="screenshots/s13.png" alt="Screenshot s13"><figcaption>s13</figcaption></figure>
+<figure><img src="screenshots/s14.png" alt="Screenshot s14"><figcaption>s14</figcaption></figure>
+
+<div class="pagebreak"></div>
+<h2>9. Challenges Encountered and Solutions</h2>
+
+<p><strong>1. Making one design work on many screen sizes.</strong><br>
+<em>Challenge:</em> The layout had to remain readable on wide monitors, laptops, tablets, and phones, including the optional Portrait reading mode.<br>
+<em>Solution:</em> I used CSS Grid and Flexbox with <code>minmax(0, 1fr)</code> columns, fluid sizing with <code>clamp()</code>, and several media-query breakpoints. I also added a manual Portrait layout that collapses multi-column sections into one column.</p>
+
+<p><strong>2. Keeping the design consistent across themes.</strong><br>
+<em>Challenge:</em> Light and Dark modes touch almost every color in the page, and hard-coded colors quickly became inconsistent.<br>
+<em>Solution:</em> I centralized the palette in CSS custom properties (<code>--primary</code>, <code>--surface</code>, <code>--text</code>, <code>--border</code>, etc.) and switched themes by changing <code>data-theme</code> on the <code>&lt;html&gt;</code> element.</p>
+
+<p><strong>3. Remembering user preferences without a flash of the wrong theme.</strong><br>
+<em>Challenge:</em> Reading <code>localStorage</code> after the page loads caused a visible flash of the default theme.<br>
+<em>Solution:</em> I added a small inline script in the <code>&lt;head&gt;</code> that applies the saved theme and layout <em>before</em> the page paints.</p>
+
+<p><strong>4. Sending contact messages with no backend.</strong><br>
+<em>Challenge:</em> A static website cannot process form submissions by itself.<br>
+<em>Solution:</em> I kept the client-side validation for user feedback and connected the form to <strong>Formspree</strong>, which forwards the message to my email. The submit button shows a loading state and the page displays success or error banners.</p>
+
+<p><strong>5. Photos with different dimensions looking uneven.</strong><br>
+<em>Challenge:</em> The education photos had different widths, heights, and aspect ratios, so the gallery looked messy.<br>
+<em>Solution:</em> I gave every photo frame the same <code>aspect-ratio</code>, used <code>object-fit: cover</code> with a shared <code>object-position</code>, and set explicit <code>width</code>/<code>height</code> attributes to prevent layout shift.</p>
+
+<p><strong>6. Background music and browser autoplay rules.</strong><br>
+<em>Challenge:</em> Browsers block autoplaying audio with sound.<br>
+<em>Solution:</em> Music starts only when the visitor presses the music button. The button changes icon and color while playing, and pauses cleanly.</p>
+
+<p><strong>7. Accessibility and comfort.</strong><br>
+<em>Challenge:</em> Animations and interactions can be difficult for some users.<br>
+<em>Solution:</em> I used semantic HTML, ARIA labels, a skip link, visible focus states, and honored <code>prefers-reduced-motion</code> by disabling heavy animations.</p>
+
+<p><strong>8. Organizing a large single page.</strong><br>
+<em>Challenge:</em> As content grew, the page became harder to maintain and navigate.<br>
+<em>Solution:</em> I kept clear section IDs, grouped related content into cards, documented the file structure, and split the work cleanly between HTML, CSS, and JavaScript.</p>
+
+<h2>10. Conclusion and Learning Experiences</h2>
+<p>This portfolio project gave me a full end-to-end experience of building a real website: planning the content, designing the interface, writing semantic HTML, styling it with modern CSS, and adding behavior with vanilla JavaScript.</p>
+<p>What I learned:</p>
+<ul>
+  <li><strong>Structure before style.</strong> A clean HTML structure with meaningful section IDs makes both styling and navigation much easier.</li>
+  <li><strong>CSS is powerful on its own.</strong> Grid, Flexbox, custom properties, and <code>clamp()</code> handled almost everything without a framework.</li>
+  <li><strong>Theming needs planning.</strong> Centralizing colors in variables saved time when adding Dark mode and the Portrait layout.</li>
+  <li><strong>User experience matters.</strong> Small details — loading states, error messages, remembered preferences, reduced-motion support, and a music toggle that respects autoplay rules — make a site feel dependable.</li>
+  <li><strong>Static sites can still be functional.</strong> Services like Formspree make a contact form usable without building a server.</li>
+  <li><strong>Accessibility is part of quality.</strong> Keyboard navigation, labels, and readable contrast benefit every visitor, not only those with disabilities.</li>
+</ul>
+<p>I also grew in patience and problem-solving: debugging responsive layouts and form behavior taught me to test carefully, break problems into smaller parts, and keep the solution as simple as possible.</p>
+<p>As a third-year BS Computer Engineering student at Sultan Kudarat State University, I see this project as a step toward my goal of becoming a competent engineer who builds useful, dependable technology for my community and my family. In future versions I plan to keep the site updated with new projects, certifications, and internship experience.</p>
+
+<footer><p>Prepared by Alyssa Samrano Cabral · alyssacabral@sksu.edu.ph</p></footer>
+
+</body>
+</html>

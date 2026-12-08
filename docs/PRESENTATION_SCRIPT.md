@@ -54,25 +54,25 @@
 
 ### 1:10 – 1:35 — Navigation, skills, and education
 
-> As I scroll, the sticky navigation highlights the active section. On smaller screens, it becomes a hamburger menu.
+> As I scroll, the sticky navigation highlights the active section. On smaller screens, it becomes a hamburger menu. The layout button beside the theme switch toggles between the wide landscape view and a portrait reading column, and it remembers my choice.
 >
-> The technical and soft-skill bars animate only when they enter the viewport through **IntersectionObserver**. Reduced-motion users see the final state.
+> The skill cards show only the skill name and its badge, arranged in a clean grid. The cards reveal through **IntersectionObserver**, and reduced-motion users see the final state immediately.
 >
-> The education gallery covers elementary, junior high, senior high under HUMSS, and my current Computer Engineering program. The first three stages show my photos, College keeps a placeholder, and each card has its years, school, and a short reflection.
+> The education gallery covers elementary, junior high, senior high under HUMSS, and my current Computer Engineering program. The first three stages show my photos, College keeps a placeholder, and each card has its years, school, honors, and a short reflection. Junior High notes graduation with honors, and Senior High lists High Honors, Best in Research, Best in Immersion, and Perfect Attendance.
 
-**Cue:** Scroll slowly through Skills and Education. Let the skill bars finish.
+**Cue:** Scroll slowly through Skills and Education so the cards reveal.
 
 ---
 
 ### 1:35 – 2:10 — Projects, achievements, and resume
 
-> The Projects section has three entries: my portfolio website on the web side, plus breadboarding and a power supply build on the hardware side. Each card includes a project image, a short description, component or technology badges, and my role. Breadboarding was a solo project, while the power supply was done by pair.
+> The Projects section has three entries: my portfolio website on the web side, plus breadboarding and a power supply build on the hardware side. Each card includes a framed project image, a short description, component or technology badges, and my role. The portfolio card previews the actual home page with a slow drift animation. Breadboarding was a solo project, while the power supply was done by pair.
 >
 > With the filter, **Web Development** shows the portfolio and announces the count; **Hardware / CpE** shows the breadboarding and power supply projects; **All** restores everything.
 
 **Cue:** Click **Web Development**, then **All**.
 
-> Below are four achievement cards, each showing the actual certificate: the 2026 ICpEP regional convention, a 2024 research paper recognition, a 2024 participation certificate, and a 2025 NSTP leadership award. Then comes the resume preview and a working **Download Resume** button that opens my current PDF resume.
+> Below are four achievement cards, each showing the actual certificate: the 2026 ICpEP regional convention, a 2024 research paper recognition, a 2024 participation certificate, and a 2025 NSTP leadership award. Then comes my resume, embedded as the actual PDF in portrait, with **Open in new tab** and a working **Download Resume** button.
 
 ---
 
@@ -96,7 +96,7 @@
 
 ### 2:40 – 3:00 — Technical summary and closing
 
-> The site is three files: `index.html`, `style.css`, and `script.js`. JavaScript handles navigation, theme persistence, filtering, scroll reveals, skill bars, scroll-to-top, and form validation.
+> The site is three files: `index.html`, `style.css`, and `script.js`. JavaScript handles navigation, theme and layout persistence, filtering, scroll reveals, scroll-to-top, and form validation.
 >
 > My biggest lessons were semantic structure, a consistent design system, and accessible interactions. Next, I would connect a real backend and replace the placeholders.
 >
@@ -170,7 +170,7 @@ function applyTheme(theme, persist = true) {
 
 **What to say:** "The inline script runs before paint to avoid a flash. The main script handles clicks and saves the choice."
 
-### 4. Skill bars with IntersectionObserver (`script.js`)
+### 4. Scroll reveal with IntersectionObserver (`script.js`)
 
 ```js
 const observer = new IntersectionObserver((entries, obs) => {
@@ -185,12 +185,7 @@ const observer = new IntersectionObserver((entries, obs) => {
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 ```
 
-```css
-.js .skill-fill { transform: scaleX(0); transition: transform 1.1s ease; }
-.js .skill-card.is-visible .skill-fill { transform: scaleX(1); }
-```
-
-**What to say:** "The bar animates only when its card is visible. The `.js` class means no-JavaScript users still see full bars instead of empty ones."
+**What to say:** "Each card fades in only when it enters the viewport, and the observer stops watching it after that. Without JavaScript, the `.js` class is absent, so everything is visible by default."
 
 ### 5. Project filtering (`script.js`)
 

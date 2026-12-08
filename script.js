@@ -5,9 +5,11 @@
    Features implemented:
      1. Responsive mobile navigation + active link on scroll
      2. Dark / light theme switcher with localStorage persistence
+     2b. Landscape / portrait layout switcher with localStorage persistence
      3. Interactive project category filter
-     4. Scroll-to-top, animated skill bars, and contact form validation
+     4. Scroll-to-top and contact form validation
      5. Scroll-reveal animations (progressive enhancement)
+     6. Floating hearts on click / tap
    ========================================================================== */
 
 (function () {
@@ -89,6 +91,46 @@
     systemTheme.addEventListener("change", onSystemThemeChange);
   } else if (typeof systemTheme.addListener === "function") {
     systemTheme.addListener(onSystemThemeChange);
+  }
+
+  /* ==========================================================================
+     1b. LAYOUT SWITCHER (landscape wide view / portrait reading column)
+     ========================================================================== */
+  const layoutToggle = $("#layout-toggle");
+
+  /**
+   * Apply the layout and keep the toggle's label and pressed state in sync.
+   * @param {"landscape"|"portrait"} layout
+   * @param {boolean} persist - save the choice to localStorage
+   */
+  function applyLayout(layout, persist = true) {
+    const nextLayout = layout === "portrait" ? "portrait" : "landscape";
+    root.setAttribute("data-layout", nextLayout);
+
+    if (layoutToggle) {
+      const goingTo = nextLayout === "portrait" ? "landscape" : "portrait";
+      layoutToggle.setAttribute("aria-label", `Switch to ${goingTo} layout`);
+      layoutToggle.setAttribute("title", `Switch to ${goingTo} layout`);
+      layoutToggle.setAttribute("aria-pressed", String(nextLayout === "portrait"));
+    }
+
+    if (persist) {
+      try {
+        localStorage.setItem("portfolio-layout", nextLayout);
+      } catch (error) {
+        /* Storage may be blocked in private browsing. */
+      }
+    }
+  }
+
+  // Sync with the layout applied by the inline <head> script.
+  applyLayout(root.getAttribute("data-layout") || "landscape", false);
+
+  if (layoutToggle) {
+    layoutToggle.addEventListener("click", () => {
+      const current = root.getAttribute("data-layout") === "portrait" ? "portrait" : "landscape";
+      applyLayout(current === "portrait" ? "landscape" : "portrait");
+    });
   }
 
   /* ==========================================================================
@@ -294,7 +336,40 @@
   }
 
   /* ==========================================================================
-     6. SCROLL REVEAL + SKILL BAR ANIMATIONS
+     5b. BACKGROUND MUSIC
+     ========================================================================== */
+  const musicToggle = $("#music-toggle");
+  const backgroundMusic = $("#bg-music");
+
+  if (musicToggle && backgroundMusic) {
+    const musicIcon = musicToggle.querySelector("use");
+    backgroundMusic.volume = 0.4;
+
+    musicToggle.addEventListener("click", () => {
+      if (backgroundMusic.paused) {
+        backgroundMusic.play().catch(() => {});
+      } else {
+        backgroundMusic.pause();
+      }
+    });
+
+    backgroundMusic.addEventListener("play", () => {
+      musicToggle.classList.add("is-playing");
+      musicToggle.setAttribute("aria-pressed", "true");
+      musicToggle.setAttribute("aria-label", "Pause background music");
+      if (musicIcon) musicIcon.setAttribute("href", "#icon-pause");
+    });
+
+    backgroundMusic.addEventListener("pause", () => {
+      musicToggle.classList.remove("is-playing");
+      musicToggle.setAttribute("aria-pressed", "false");
+      musicToggle.setAttribute("aria-label", "Play background music");
+      if (musicIcon) musicIcon.setAttribute("href", "#icon-music");
+    });
+  }
+
+  /* ==========================================================================
+     6. SCROLL REVEAL ANIMATIONS
      ========================================================================== */
   const revealElements = $$(".reveal");
 
@@ -318,10 +393,52 @@
   }
 
   /* ==========================================================================
+     6b. CLICK / TAP HEARTS
+     ========================================================================== */
+  const heartColors = ["#c25a7a", "#e8a0b7", "#b98a4b"];
+
+  function spawnHeart(x, y, index) {
+    const heart = document.createElement("span");
+    heart.className = "click-heart";
+    heart.setAttribute("aria-hidden", "true");
+    heart.textContent = "♥";
+    heart.style.left = `${x}px`;
+    heart.style.top = `${y}px`;
+    heart.style.color = heartColors[Math.floor(Math.random() * heartColors.length)];
+    heart.style.fontSize = `${12 + Math.random() * 10}px`;
+    heart.style.setProperty("--dx", `${(Math.random() * 2 - 1) * 42}px`);
+    heart.style.setProperty("--rot", `${(Math.random() * 2 - 1) * 20}deg`);
+    heart.style.setProperty("--scale", (0.9 + Math.random() * 0.5).toFixed(2));
+    heart.style.animationDelay = `${index * 40}ms`;
+
+    document.body.appendChild(heart);
+    heart.addEventListener("animationend", () => heart.remove(), { once: true });
+    // Safety net in case the animation is interrupted.
+    window.setTimeout(() => heart.remove(), 1800);
+  }
+
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (reduceMotion.matches) return;
+      // Ignore secondary mouse buttons; touch and pen report button 0.
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+
+      const count = 1 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < count; i += 1) {
+        spawnHeart(event.clientX, event.clientY, i);
+      }
+    },
+    { passive: true }
+  );
+
+  /* ==========================================================================
      7. CONTACT FORM VALIDATION (front-end demonstration only)
      ========================================================================== */
   const form = $("#contact-form");
   const banner = $("#form-banner");
+  const bannerTitle = $("#form-banner-title");
+  const bannerText = $("#form-banner-text");
   const bannerClose = $("#form-banner-close");
   const messageInput = $("#message");
   const messageCount = $("#message-count");
@@ -451,8 +568,21 @@
         return;
       }
 
-      // Valid input: show the honest, front-end-only confirmation.
-      if (banner) {
+      // Valid input: send the message to Formspree.
+      const submitButton = form.querySelector(".btn-submit");
+      const originalButtonHTML = submitButton ? submitButton.innerHTML : "";
+
+      function showBanner(success) {
+        if (!banner) return;
+        banner.classList.toggle("is-error", !success);
+        if (bannerTitle) {
+          bannerTitle.textContent = success ? "Message sent!" : "Something went wrong";
+        }
+        if (bannerText) {
+          bannerText.textContent = success
+            ? "Thanks for reaching out. Your message was delivered and I'll get back to you soon."
+            : "Your message couldn't be sent. Please check your connection and try again, or email me directly.";
+        }
         banner.hidden = false;
         banner.scrollIntoView({
           behavior: reduceMotion.matches ? "auto" : "smooth",
@@ -460,9 +590,32 @@
         });
       }
 
-      form.reset();
-      clearAllFieldStates();
-      updateMessageCount();
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending…";
+      }
+
+      fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      })
+        .then((response) => {
+          if (!response.ok) throw new Error("Form submission failed");
+          showBanner(true);
+          form.reset();
+          clearAllFieldStates();
+          updateMessageCount();
+        })
+        .catch(() => {
+          showBanner(false);
+        })
+        .finally(() => {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalButtonHTML;
+          }
+        });
     });
   }
 
