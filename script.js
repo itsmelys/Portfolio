@@ -336,39 +336,6 @@
   }
 
   /* ==========================================================================
-     5b. BACKGROUND MUSIC
-     ========================================================================== */
-  const musicToggle = $("#music-toggle");
-  const backgroundMusic = $("#bg-music");
-
-  if (musicToggle && backgroundMusic) {
-    const musicIcon = musicToggle.querySelector("use");
-    backgroundMusic.volume = 0.4;
-
-    musicToggle.addEventListener("click", () => {
-      if (backgroundMusic.paused) {
-        backgroundMusic.play().catch(() => {});
-      } else {
-        backgroundMusic.pause();
-      }
-    });
-
-    backgroundMusic.addEventListener("play", () => {
-      musicToggle.classList.add("is-playing");
-      musicToggle.setAttribute("aria-pressed", "true");
-      musicToggle.setAttribute("aria-label", "Pause background music");
-      if (musicIcon) musicIcon.setAttribute("href", "#icon-pause");
-    });
-
-    backgroundMusic.addEventListener("pause", () => {
-      musicToggle.classList.remove("is-playing");
-      musicToggle.setAttribute("aria-pressed", "false");
-      musicToggle.setAttribute("aria-label", "Play background music");
-      if (musicIcon) musicIcon.setAttribute("href", "#icon-music");
-    });
-  }
-
-  /* ==========================================================================
      6. SCROLL REVEAL ANIMATIONS
      ========================================================================== */
   const revealElements = $$(".reveal");
